@@ -1,6 +1,6 @@
 ## MLOps for SageMaker Endpoint Deployment
 
-This is a sample code repository for demonstrating how you can organize your code for deploying an realtime inference Endpoint infrastructure. This code repository is created as part of creating a Project in SageMaker. 
+This is a sample code repository for demonstrating how you can organize your code for deploying a serverless inference Endpoint infrastructure. This code repository is created as part of creating a Project in SageMaker. 
 
 This code repository has the code to find the latest approved ModelPackage for the associated ModelPackageGroup and automaticaly deploy it to the Endpoint on detecting a change (`build.py`). This code repository also defines the CloudFormation template which defines the Endpoints as infrastructure. It also has configuration files associated with `staging` and `prod` stages. 
 
@@ -23,10 +23,10 @@ A description of some of the artifacts is provided below:
  - this CloudFormation template file is packaged by the build step in the CodePipeline and is deployed in different stages.
 
 `staging-config.json`
- - this configuration file is used to customize `staging` stage in the pipeline. You can configure the instance type, instance count here.
+ - this configuration file is used to customize `staging` stage in the pipeline. You can configure the memory size and max concurrency here.
 
 `prod-config.json`
- - this configuration file is used to customize `prod` stage in the pipeline. You can configure the instance type, instance count here.
+ - this configuration file is used to customize `prod` stage in the pipeline. You can configure the memory size and max concurrency here.
 
 `test\buildspec.yml`
   - this file is used by the CodePipeline's `staging` stage to run the test code of the following python file
